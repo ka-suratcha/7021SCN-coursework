@@ -351,5 +351,5 @@ def admin_panel():
 
 if __name__ == '__main__':
     # Debug mode only when FLASK_DEBUG=1 is set. It is off by default.
-    app.run(debug=os.environ.get('FLASK_DEBUG') == '1')
+    app.run(host='0.0.0.0', port=8080, debug=os.environ.get('FLASK_DEBUG') == '1')
     
