@@ -1,0 +1,15 @@
+# Keep these out of the image: history, local files and CI files
+.git
+.gitignore
+.gitattributes
+.github
+.dockerignore
+Dockerfile
+
+# Python files made on a developer machine
+venv/
+__pycache__/
+*.pyc
+
+# The database is built inside the image by init_db.py
+database.db
