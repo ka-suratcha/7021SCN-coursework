@@ -2,7 +2,7 @@
 
 This folder shows how the web app is built as a container and how a Software Bill of Materials (SBOM) is made for it by a pipeline.
 
-## What is here
+## Files
 
 | Path | What it is |
 |---|---|
