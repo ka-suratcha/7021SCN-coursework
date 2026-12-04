@@ -86,3 +86,35 @@ Each threat has one requirement that mitigates it. The same text is in the model
 
 Every threat has the status **Mitigated**.
 This means the mitigation is written into the design. It is not built yet, because Task B is a design task.
+
+## Impact and the SDLC
+
+### Impact of the High threats
+
+The model has 13 High threats. Their impact falls into three groups.
+
+| Impact | Threats | What it means for the shop |
+|---|---|---|
+| Customer data exposed | T3, T5, T10, T12 | Passwords or card details are read. Customers lose money and trust in the shop |
+| Data or money changed | T2, T7, T11, T13, T22 | An attacker changes the database, a price or a payment status. The shop loses money or ships goods that were not paid for |
+| Wrong person gets access | T1, T19, T20, T21 | An attacker acts as a customer or as an admin. This can lead to refunds, deleted products or account takeover |
+
+### How the model fits the SDLC
+
+Threat modelling is a design activity. It happens before the code is written. Each secure requirement then follows the Software Development Life Cycle (SDLC).
+
+| SDLC phase | What this model gives |
+|---|---|
+| Design | 26 threats and 26 secure requirements, found before any code exists |
+| Implementation | Developers build the requirements, for example parameterised queries for T2 and T7 |
+| Testing | The same kinds of flaw can be tested later. Task C found SQL injection and XSS in the code (like T2, T7 and T8). Task D tests SQL injection on the running app |
+| Release | Task E lists the components in the container (an SBOM), so the supply chain is known |
+
+This is a draft. It is built from the threat table above. I check it again before I use it in the report.
+
+## Limits
+
+- All 26 threats are on the Level 1 diagram. The Level 0 diagram has none.
+- Three parts of the system (Admin, Payment Provider and Shipping Provider) are my own assumptions. Their threats are only as good as those assumptions.
+- "Mitigated" means the mitigation is in the design. It is not built or tested.
+- A threat model lists the threats that I thought of. It does not find flaws in real code (general view, not from the files).
