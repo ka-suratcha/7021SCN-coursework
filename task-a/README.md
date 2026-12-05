@@ -47,7 +47,7 @@ for (int i = 0; i < count; i++) {
 }
 ```
 
-`count` comes from the user. The program never checks that it is 9 or less. C does not check array bounds, so extra values are written past the end of the array. This is an out-of-bounds write ([CWE-787](https://cwe.mitre.org/data/definitions/787.html)).
+`count` comes from the user. The program never checks that it is 9 or less. C does not check array bounds, so extra values are written past the end of the array. This is an out-of-bounds write (MITRE, n.d., [CWE-787](https://cwe.mitre.org/data/definitions/787.html)).
 
 ## 3. Where the data sits in memory
 
@@ -129,3 +129,7 @@ Error: the number of lines must be a whole number from 1 to 9
 - The program shows one flaw type: a buffer overflow on a stack array.
 - The crash output depends on the compiler and its flags. It can differ on another machine.
 - It was tested only on Ubuntu with GCC.
+
+## Sources
+
+- MITRE. (n.d.). *CWE-787: Out-of-bounds write*. https://cwe.mitre.org/data/definitions/787.html

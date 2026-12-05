@@ -27,11 +27,11 @@ Then open http://127.0.0.1:5000/.
 query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
 ```
 
-The username and password are put straight into the SQL text with an f-string. Nothing checks or escapes them. This is an SQL injection flaw ([CWE-89](https://cwe.mitre.org/data/definitions/89.html)).
+The username and password are put straight into the SQL text with an f-string. Nothing checks or escapes them. This is an SQL injection flaw (MITRE, n.d., [CWE-89](https://cwe.mitre.org/data/definitions/89.html)).
 
 ## Method
 
-I set up Burp Suite CE as a proxy and opened the app through Burp's built-in browser. I first sent a normal login (`username=test&password=123`) to see the request shape. I then intercepted the login request and changed the body in two ways, to show two different attacks on the same flaw.
+I set up Burp Suite CE as a proxy and opened the app through Burp's built-in browser, following the method for testing SQL injection in the OWASP Web Security Testing Guide (OWASP Foundation, n.d.). I first sent a normal login (`username=test&password=123`) to see the request shape. I then intercepted the login request and changed the body in two ways, to show two different attacks on the same flaw.
 
 ## Attack 1: Authentication bypass
 
@@ -51,7 +51,7 @@ SELECT * FROM users WHERE username = 'admin' OR '1'='1' AND password = 'anything
 
 ## Attack 2: Data theft with UNION
 
-A bypass only gets me in. A UNION attack reads data straight out of the database. I changed the body to:
+A bypass only gets me in. A UNION attack reads data straight out of the database (PortSwigger, n.d.). I changed the body to:
 
 ```
 username=zzz' UNION SELECT 1,username||'~'||password,3,4,5,6 FROM users-- -&password=anything
@@ -95,3 +95,9 @@ Attack 1 is a login bypass that reaches the `admin` account, so the attacker als
 - **A test only proves what it tries.** I confirmed the `/login` route. The routes `/product`, `/edit` and `/delete` take the id through Flask's `<int:...>` converter, so they only accept whole numbers and block injection there. The `username` cookie and the register form were not tested in full, so they may hold more flaws.
 - **Dynamic testing shows a flaw is real, but not where it is.** It proves the flaw works at run time, which is stronger evidence than a static warning. But it does not point to the exact line. I used the source from Task C to know where to attack. Static and dynamic testing work best together: static says where, dynamic proves it is real.
 - **Local only.** The app ran on `127.0.0.1`. No real or remote system was tested.
+
+## Sources
+
+- MITRE. (n.d.). *CWE-89: Improper neutralization of special elements used in an SQL command ('SQL injection')*. https://cwe.mitre.org/data/definitions/89.html
+- OWASP Foundation. (n.d.). *Testing for SQL injection*. OWASP Web Security Testing Guide. https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection
+- PortSwigger. (n.d.). *SQL injection UNION attacks*. https://portswigger.net/web-security/sql-injection/union-attacks

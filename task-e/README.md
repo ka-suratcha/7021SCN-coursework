@@ -34,7 +34,7 @@ I wrote one line of requirements. The SBOM shows many more components. This is t
 
 ## How this supports NIST SSDF
 
-The NIST Secure Software Development Framework (SP 800-218) lists secure development tasks. These are the tasks that this work touches.
+The NIST Secure Software Development Framework (SP 800-218) lists secure development tasks (NIST, 2022). These are the tasks that this work touches.
 
 | SSDF task | What it asks for | What Task E does |
 |---|---|---|
@@ -50,6 +50,6 @@ The NIST Secure Software Development Framework (SP 800-218) lists secure develop
 - No vulnerability scan and no signing. An SBOM lists what is inside. It does not say if a component is safe or if the file was changed.
 - `.dockerignore` removed `.git` and other files from the image. The image size did not change (199MB), because the base image is most of it.
 
-## Source
+## Sources
 
-- NIST SP 800-218: https://doi.org/10.6028/NIST.SP.800-218
+- NIST. (2022). *Secure Software Development Framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities* (SP 800-218). https://doi.org/10.6028/NIST.SP.800-218

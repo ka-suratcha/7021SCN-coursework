@@ -1,13 +1,13 @@
 # Task C: Automated Security Testing (SAST in CI)
 
 This folder has a small Flask shop app and a GitHub Actions workflow.
-The workflow scans the code with Semgrep on every push and pull request.
+The workflow scans the code with Semgrep (Semgrep, n.d.) on every push and pull request.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `.github/workflows/semgrep-sast.yml` | The pipeline. It runs `semgrep scan --config p/owasp-top-ten --error`. The `--error` flag makes the run fail if there is any finding |
+| `.github/workflows/semgrep-sast.yml` | The pipeline. It runs `semgrep scan --config p/owasp-top-ten --error`, a ruleset based on the OWASP Top 10 (OWASP Foundation, 2021). The `--error` flag makes the run fail if there is any finding |
 | `app.py`, `init_db.py`, `schema.sql`, `templates/`, `static/` | The Flask app, after the fixes (the current `main`) |
 | `README.txt` | The original lab instructions to run the app |
 | `docs/task-c-evidence/` | Screenshots, logs and the triage table. Its own `README.md` lists every file |
@@ -41,3 +41,8 @@ The triage table `docs/task-c-evidence/task-c-triage-table.md` sorts the 47 find
 - **False positives.** Four findings are suppressed with a reason. The tool cannot see that Flask's `<int:product_id>` only allows whole numbers.
 - **Not pinned.** The Semgrep version and the rules are not pinned. A later version could give a different result.
 - **Code only.** Semgrep reads the source code. It does not run the app, so it cannot find problems that only show when the app runs (general view, not from the files).
+
+## Sources
+
+- Semgrep. (n.d.). *Semgrep*. https://semgrep.dev
+- OWASP Foundation. (2021). *OWASP Top 10*. https://owasp.org/www-project-top-ten/
