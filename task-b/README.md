@@ -110,8 +110,6 @@ Threat modelling is a design activity. It happens before the code is written. Ea
 | Testing | The same kinds of flaw can be tested later. Task C found SQL injection and XSS in the code (like T2, T7 and T8). Task D tests SQL injection on the running app |
 | Release | Task E lists the components in the container (an SBOM), so the supply chain is known |
 
-This is a draft. It is built from the threat table above. I check it again before I use it in the report.
-
 ## Deep Analysis: Three Complex Threats
 
 The table above gives one standard mitigation per threat. Three threats need more than that, because the attack is not a single technical flaw. Each is examined here for its full attack surface, and the mitigation is made specific to this system.
