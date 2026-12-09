@@ -28,8 +28,6 @@ Total: 12 + 4 + 20 + 9 + 1 + 1 = **47**.
 | **FP** (false positive) | The rule matches, but the flaw cannot happen | Suppressed with `# nosemgrep`, the rule ID and a reason |
 | **DUP** (duplicate) | Another rule reports the same flaw | No separate action. It goes away with the fix |
 
-The categories are my draft. I check every row myself before I use it in the report.
-
 ## Notes
 
 - The CI log shows fewer blocks than 47, because Semgrep joins some findings into one block. I counted again by running the same community rules on the same original files. The total is 47, the same as the CI summary.
