@@ -21,4 +21,4 @@ Each task has its own folder. Each folder has a `README.md` that lists its files
 
 ## Report
 
-[The Word report is also kept at the root of this repository: file name to add]
+The Word report is also kept at the root of this repository: 7021SCN-Coursework-Report.docx
