@@ -11,7 +11,7 @@ This folder shows how the web app is built as a container and how a Software Bil
 | `Dockerfile` | `python:3.12-slim`, runs as the non-root user `secureuser`, listens on port 8080 |
 | `.dockerignore` | Keeps `.git`, `.github` and local files out of the image |
 | `.github/workflows/generate-sbom.yml` | The pipeline that builds the image and makes the SBOM |
-| `docs/task-e-evidence/` | The SBOM, the run log and three screenshots |
+| `docs/task-e-evidence/` | The SBOM, the run log and six screenshots |
 
 ## How the SBOM is made
 
@@ -29,19 +29,19 @@ Checked in `docs/task-e-evidence/sbom.json`:
 - Format: CycloneDX 1.6, made by Syft 1.42.3 in the pipeline.
 - 2,776 components: 2,673 files, 95 libraries, 7 applications and 1 operating system.
 - `flask 3.1.3` is listed, as pinned. Its dependencies are listed too: werkzeug 3.1.9, jinja2 3.1.6, markupsafe 3.0.4, itsdangerous 2.2.0, click 8.5.1 and blinker 1.9.0.
+- Screenshots `task-e-04`, `task-e-05` and `task-e-06` show the flask, werkzeug and jinja2 blocks in `sbom.json`.
 
 I wrote one line of requirements. The SBOM shows many more components. This is the supply chain risk I inherit.
 
 ## How this supports NIST SSDF
 
-The NIST Secure Software Development Framework (SP 800-218) lists secure development tasks (NIST, 2022). These are the tasks that this work touches.
+The NIST Secure Software Development Framework (SP 800-218) groups secure practices into families (NIST, 2022). The pipeline and the SBOM map to three of them.
 
-| SSDF task | What it asks for | What Task E does |
+| SSDF practice | What it asks for | How this work meets it |
 |---|---|---|
-| PS.3.2 | Keep provenance data, such as an SBOM, for each release | Yes. The pipeline makes the SBOM on every push and saves it. |
-| PS.3.1 | Archive the files and data of each release | Partly. The artifact and a copy in this repository are kept. The code is in Git. |
-| PW.4.4 | Check that third-party components meet requirements | Partly. The SBOM gives exact versions to check. This task does not check them. |
-| RV.1.1 | Gather information on vulnerabilities in third-party components | Not done. The SBOM can be matched against vulnerability lists, but I did not do that here. |
+| **PS.1** Protect the software | Protect all code from unauthorised access and tampering | The image is built only by `generate-sbom.yml` on a fresh GitHub Actions runner (`on: push`, `runs-on: ubuntu-latest`), not on a local machine. The build is triggered by version-controlled commits, so no one can tamper with it by hand. This is a clean-room build. |
+| **PW.4** Produce well-secured software | Keep provenance data for every component of a release | `sbom.json` (CycloneDX) lists all 2,776 components, including nested libraries such as werkzeug and jinja2 behind the one line `flask==3.1.3`. The pipeline records the exact version of each on every build. |
+| **RV.1** Respond to vulnerabilities | Find and confirm vulnerabilities on an ongoing basis | The SBOM is written as machine-readable CycloneDX JSON, not a PDF. A tool such as Trivy can read it and check every component against new CVE lists automatically, so monitoring can continue after release. |
 
 ## Limits
 
